@@ -1,0 +1,45 @@
+<mvc:View controllerName="crudapp.controller.S1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Button id="idreg" text="Registration" press="onRegBtnClick"></Button>
+         <Table id="id_tbl" items ="{/Products}"> <!--items ="{/Products}-->
+                <headerToolbar>
+	                <OverflowToolbar id="otbSubheader">
+	                	<ToolbarSpacer/>
+			                <SearchField id="idSearch" liveChange="onFilter">
+		                     </SearchField>
+	                </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column>
+                       <Text text="Id"></Text>
+                 </Column>
+                 <Column>
+                      <Text text="Name"></Text>
+                 </Column>
+                 
+                    <Column>
+                   <Text text="Mode"></Text>
+                </Column>
+                <Column>
+                   <Text text="del"></Text>
+                </Column>
+
+            </columns>
+
+          <items>
+                <ColumnListItem>
+                        <cells>
+                                <Text text="{ID}"></Text>                              
+                                <Text text="{Name}"></Text>                                
+                                <Button text = "GetRowData" press="onUpdatefrag"></Button>
+                                <Button text = "Delete" press="ondelete"></Button>
+                        </cells>                     
+                </ColumnListItem>
+            </items>
+        </Table>
+
+    </Page>
+</mvc:View>
